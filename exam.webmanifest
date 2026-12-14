@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Exam Trainers",
+  "short_name": "Exam Trainers",
+  "lang": "ru",
+  "description": "Единый центр подготовки к экзаменам",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3fa",
+  "theme_color": "#6554ad",
+  "icons": [
+    {
+      "src": "exam-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
