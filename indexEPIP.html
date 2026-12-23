@@ -251,9 +251,11 @@ function resetAll(){confirmUI('Барлық прогресс және тест �
  const KK=BANK.map(q=>({q:q.q,opts:[...q.opts],ex:q.ex,note:q.note,cat:q.cat})), KKCATS=[...cats];
  let lang='kk';try{if(localStorage.getItem(STORAGE+'-language')==='ru')lang='ru'}catch(e){}
  const map=Object.fromEntries(UI);
- function tr(value){if(lang!=='ru'||typeof value!=='string')return value;const trimmed=value.trim();if(map[trimmed]!==undefined)return value.replace(trimmed,map[trimmed]);let out=value;for(const [a,b] of UI){if(a===b)continue;out=out.split(a).join(b)}return out}
+ const escaped=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const uiRegex=new RegExp('(^|[^\\p{L}\\p{N}])('+UI.filter(([a,b])=>a!==b&&a!=='тест').map(([a])=>escaped(a)).join('|')+')(?=$|[^\\p{L}\\p{N}])','gu');
+ function tr(value){if(lang!=='ru'||typeof value!=='string')return value;const trimmed=value.trim();if(trimmed==='тест')return value;const direct=Object.prototype.hasOwnProperty.call(map,trimmed)?map[trimmed]:undefined;if(direct!==undefined)return value.replace(trimmed,direct);return value.replace(uiRegex,(_,prefix,key)=>prefix+map[key]);}
  function applyBank(){const russian=lang==='ru';for(let i=0;i<BANK.length;i++){const orig=KK[i],v=russian?RU[i]:orig;Object.assign(BANK[i],{q:v.q,opts:[...v.opts],ex:v.ex,note:v.note,cat:russian?RUCATS[KKCATS.indexOf(orig.cat)]:orig.cat})}cats.splice(0,cats.length,...(russian?RUCATS:KKCATS));document.documentElement.lang=lang;}
- function localize(root){if(lang!=='ru'||!root)return;if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest('script,style,textarea,pre,.quizTitle,.answertext,.answerBox,.feedbackbox p,.reviewItem summary,.reviewItem p,.caution[data-original]')){let v=tr(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v}return}
+ function localize(root){if(lang!=='ru'||!root)return;if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest('script,style,textarea,pre,.quizTitle,.answertext,.caution[data-original]')){let v=tr(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v}return}
  if(root.nodeType!==1)return;
  for(const a of ['aria-label','placeholder','title'])if(root.hasAttribute(a)){let old=root.getAttribute(a),v=tr(old);if(v!==old)root.setAttribute(a,v)}
  if(root.matches('script,style,textarea,pre'))return;
