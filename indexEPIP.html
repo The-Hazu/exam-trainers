@@ -119,7 +119,7 @@ const optsCats=(v='all')=>`<option value="all">Барлық тақырыптар
 const tag=q=>q.flag?`<span class="tag">Тексеруді қажет етеді</span>`:'';
 const explain=q=>`<p><b>Дұрыс жауап:</b> ${esc(q.opts[q.key])}</p><p>${esc(q.ex)}</p>${q.note?`<p class="caution"><b>Нақтылау:</b> ${esc(q.note)}</p>`:''}`;
 const seen=id=>!!S.stats[id]?.n;
-const wrong=q=>!!S.stats[q.id]&&S.stats[q.id].ok<S.stats[q.id].n;
+const wrong=q=>!!S.stats[q.id]&&S.stats[q.id].n>0&&S.stats[q.id].streak===0;
 const due=q=>!!S.stats[q.id]&&S.stats[q.id].due<=now();
 const statsSummary=()=>{let a=Object.values(S.stats);return {seen:a.filter(x=>x.n>0).length,tries:a.reduce((n,v)=>n+v.n,0),ok:a.reduce((n,v)=>n+v.ok,0),due:BANK.filter(due).length}};
 function go(p){page=p;render();window.scrollTo?.(0,0)}
